@@ -1,0 +1,312 @@
+/* Import Font dari Google Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap");
+
+/* Reset CSS & Aturan Dasar */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  line-height: 1.6;
+  background-color: #f5f5dc; /* Krem Lembut */
+  color: #333333; /* Abu-abu Tua */
+}
+
+.container {
+  width: 85%;
+  margin: auto;
+  overflow: hidden;
+}
+
+/* Header & Navigasi dengan Efek Glassmorphism */
+header {
+  background: rgba(
+    255,
+    255,
+    255,
+    0.7
+  ); /* Latar belakang awal sedikit transparan */
+  color: #333;
+  padding: 1rem 0;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.4s ease, backdrop-filter 0.4s ease;
+}
+
+header.scrolled {
+  background-color: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(10px); /* Efek blur seperti kaca */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header .logo {
+  color: #285430; /* Hijau Alam */
+  font-weight: 700;
+}
+
+header nav ul {
+  list-style: none;
+  display: flex;
+}
+
+header nav ul li {
+  margin-left: 20px;
+}
+
+header nav ul li a {
+  color: #333;
+  text-decoration: none;
+  font-weight: 600;
+  position: relative;
+  padding: 10px; /* Beri ruang untuk efek magnetik */
+  display: inline-block;
+}
+
+header nav ul li a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #285430; /* Hijau Alam */
+  transition: width 0.3s ease;
+}
+
+header nav ul li a:hover::after {
+  width: 100%;
+}
+
+/* Hero Section dengan Efek Parallax */
+.hero {
+  height: 100vh;
+  background: url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1932")
+    no-repeat center center/cover;
+  background-attachment: fixed; /* Kunci dari efek parallax */
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+  padding: 0 20px;
+}
+.hero::before {
+  /* Lapisan overlay gelap */
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.hero-text {
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 1s forwards;
+}
+
+.hero h2 {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+  min-height: 100px; /* Beri ruang untuk teks yang diketik */
+}
+
+/* Style untuk kursor ketik */
+.typed-cursor {
+  font-size: 3.5rem;
+  color: #ffd700;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.btn {
+  display: inline-block;
+  background: #285430;
+  color: #fff;
+  padding: 12px 25px;
+  text-decoration: none;
+  border-radius: 50px; /* Ubah menjadi lebih bulat */
+  font-weight: 600;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  position: relative; /* Diperlukan untuk efek magnetik */
+  overflow: hidden;
+}
+
+.btn:hover {
+  background: #1c3a21;
+  transform: translateY(-3px);
+}
+.btn span {
+  /* Untuk efek magnetik */
+  display: inline-block;
+}
+
+/* Bagian Statistik (BARU) */
+.statistik-container {
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.statistik-item {
+  flex-basis: 200px;
+}
+.statistik-item h3 {
+  font-size: 3rem;
+  color: #285430;
+  font-weight: 700;
+}
+.statistik-item p {
+  font-size: 1rem;
+  color: #555;
+}
+
+/* Konten Umum */
+.konten {
+  padding: 80px 0;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.konten.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.konten h2 {
+  text-align: center;
+  margin-bottom: 50px;
+  font-size: 2.5rem;
+  color: #285430;
+}
+
+.bg-light {
+  background-color: #fff;
+}
+
+/* Flex Container (untuk Sejarah) */
+.flex-container {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.flex-item {
+  flex: 1;
+  min-width: 300px;
+}
+
+.flex-item img {
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Card dengan efek Tilt 3D */
+.card-container {
+  display: flex;
+  justify-content: space-around;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: #fff;
+  width: 30%;
+  min-width: 280px;
+  text-align: center;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  /* Properti untuk efek tilt, akan dikontrol oleh JS */
+  transform-style: preserve-3d;
+  transform: perspective(1000px);
+}
+
+.card:hover {
+  box-shadow: 0 8px 30px rgba(40, 84, 48, 0.2);
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  transform: translateZ(20px); /* Membuat gambar sedikit menonjol */
+}
+
+.card h4 {
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+  color: #285430;
+  transform: translateZ(40px);
+}
+
+.card p {
+  transform: translateZ(30px);
+}
+
+/* Galeri */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: transform 0.3s ease, filter 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.gallery-grid img:hover {
+  transform: scale(1.05);
+  filter: brightness(1.1);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Footer */
+footer {
+  background: #333333;
+  color: #fff;
+  text-align: center;
+  padding: 30px 0;
+}
+
+/* Animasi */
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
